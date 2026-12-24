@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { site } from '@/lib/site';
+import Logo from './Logo';
 
 const links = [
   { href: '/floor-plan', label: 'Spaces' },
@@ -15,8 +16,8 @@ export default function Footer() {
     <footer className='on-dark bg-ink text-white'>
       <div className='shell grid gap-10 py-14 md:grid-cols-[2fr_1fr_1fr]'>
         <div>
-          <p className='text-2xl font-bold font-stretch-expanded'>{site.name}</p>
-          <address className='mt-3 not-italic text-white/85'>
+          <Logo className='h-16 w-auto' />
+          <address className='mt-6 not-italic text-white/85'>
             {site.address.map((line) => (
               <span
                 key={line}

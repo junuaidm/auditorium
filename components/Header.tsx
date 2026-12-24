@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { FiMenu, FiX } from 'react-icons/fi';
+import Logo from './Logo';
 
 const navLinks = [
   { href: '/floor-plan', label: 'Spaces' },
@@ -37,9 +38,9 @@ export default function Header() {
         <Link
           href='/'
           onClick={() => setIsOpen(false)}
-          className='py-2 text-xl sm:text-2xl font-bold font-stretch-expanded leading-none'
+          className='py-1'
         >
-          Nova Auditorium
+          <Logo className='h-11 sm:h-13 w-auto' />
         </Link>
 
         <div className='flex items-center gap-2 md:gap-8'>
