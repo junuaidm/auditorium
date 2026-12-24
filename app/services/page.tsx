@@ -1,69 +1,65 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import PageIntro from '@/components/PageIntro';
+
+export const metadata: Metadata = {
+  title: 'Services',
+  description:
+    'Event planning, audio-visual support, catering, seating layouts, security and parking at Nova Auditorium, Kozhikode.',
+};
+
+const services = [
+  {
+    title: 'Event planning',
+    text: 'Our team helps you plan the day and coordinates it on site.',
+  },
+  {
+    title: 'Audio-visual',
+    text: 'Sound and presentation equipment, with technical support.',
+  },
+  {
+    title: 'Catering',
+    text: 'Food and drink from our preferred caterers, with a kitchen on site.',
+  },
+  {
+    title: 'Layout and setup',
+    text: 'Seating and stage arranged to suit your event.',
+  },
+  {
+    title: 'Security',
+    text: 'CCTV across the venue and safety arrangements for every event.',
+  },
+  {
+    title: 'Parking and access',
+    text: 'On-site parking, with room at the gate for coaches to drop off.',
+  },
+];
+
 export default function Services() {
   return (
-    <div className='max-w-7xl mx-auto px-4 py-16 md:py-24'>
-      <h1 className='text-4xl md:text-5xl font-bold text-gray-900 mb-8'>
-        Our Services
-      </h1>
-
-      <div className='grid grid-cols-1 md:grid-cols-2 gap-12'>
-        <div>
-          <h2 className='text-2xl font-bold text-gray-900 mb-4'>
-            Event Planning & Coordination
-          </h2>
-          <p className='text-gray-600 mb-4'>
-            Our experienced team helps you plan and execute events that exceed
-            expectations.
-          </p>
-        </div>
-
-        <div>
-          <h2 className='text-2xl font-bold text-gray-900 mb-4'>
-            Audio-Visual & Technology
-          </h2>
-          <p className='text-gray-600 mb-4'>
-            State-of-the-art AV systems and technical support for your
-            presentations.
-          </p>
-        </div>
-
-        <div>
-          <h2 className='text-2xl font-bold text-gray-900 mb-4'>
-            Catering Services
-          </h2>
-          <p className='text-gray-600 mb-4'>
-            Partner with our preferred caterers for exceptional food and
-            beverage service.
-          </p>
-        </div>
-
-        <div>
-          <h2 className='text-2xl font-bold text-gray-900 mb-4'>
-            Customization & Setup
-          </h2>
-          <p className='text-gray-600 mb-4'>
-            Flexible space configurations to match your event requirements
-            perfectly.
-          </p>
-        </div>
-
-        <div>
-          <h2 className='text-2xl font-bold text-gray-900 mb-4'>
-            Security & Safety
-          </h2>
-          <p className='text-gray-600 mb-4'>
-            Professional security and safety protocols for all events.
-          </p>
-        </div>
-
-        <div>
-          <h2 className='text-2xl font-bold text-gray-900 mb-4'>
-            Parking & Access
-          </h2>
-          <p className='text-gray-600 mb-4'>
-            Ample parking, loading areas, and convenient access for your guests.
-          </p>
-        </div>
+    <>
+      <PageIntro title='Services'>
+        Tell us what your event needs and we will confirm what we can arrange.
+      </PageIntro>
+      <div className='shell pb-20 md:pb-28'>
+        <dl>
+          {services.map((service) => (
+            <div
+              key={service.title}
+              className='grid gap-x-12 border-t border-ink/20 py-6 md:grid-cols-[1fr_2fr]'
+            >
+              <dt className='text-2xl font-bold'>{service.title}</dt>
+              <dd className='max-w-[60ch]'>{service.text}</dd>
+            </div>
+          ))}
+        </dl>
+        <Link
+          href='/contact'
+          className='btn mt-6'
+        >
+          Ask about services
+        </Link>
       </div>
-    </div>
+    </>
   );
 }

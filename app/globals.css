@@ -1,26 +1,100 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Colours come from the venue: slate from the Nova brochure, crimson from the
+   hall chairs, marigold from the string lights and stage drapes. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-anek), system-ui, sans-serif;
+  --color-ink: #2b3850;
+  --color-slate: #627593;
+  --color-mist: #e9edf4;
+  --color-crimson: #a3152d;
+  --color-crimson-dark: #7f0e21;
+  --color-marigold: #f5b82e;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: light;
+  accent-color: var(--color-crimson);
+  scroll-padding-top: 5rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #fff;
+  color: var(--color-ink);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+@layer base {
+  h1,
+  h2 {
+    font-weight: 700;
+    font-stretch: 112%;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 1.6rem + 4vw, 4.5rem);
+  }
+
+  h2 {
+    font-size: clamp(1.875rem, 1.4rem + 2vw, 3rem);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-crimson);
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-marigold);
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 78rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.625rem 1.5rem;
+    border-radius: 4px;
+    background: var(--color-crimson);
+    color: #fff;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .btn:hover {
+    background: var(--color-crimson-dark);
+  }
+
+  .btn-light {
+    background: var(--color-marigold);
+    color: var(--color-ink);
+  }
+
+  .btn-light:hover {
+    background: #ffd066;
+  }
+
+  .text-link {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+
+  .text-link:hover {
+    text-decoration-thickness: 3px;
+  }
 }

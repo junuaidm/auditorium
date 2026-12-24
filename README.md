@@ -13,7 +13,7 @@ A modern, responsive event venue booking website built with **Next.js**, **React
 ✅ Contact page with form  
 ✅ About & Services pages  
 ✅ Mobile responsive design  
-✅ GitHub Pages ready
+✅ Cloudflare Pages ready
 
 ## 🚀 Quick Start
 
@@ -46,9 +46,14 @@ app/
 components/
 ├── Header.tsx            # Navigation
 ├── Footer.tsx            # Footer
-├── Hero.tsx              # Hero section
-├── EventTypeCard.tsx     # Event card
-└── AmenityCard.tsx       # Amenity card
+├── PageIntro.tsx         # Page title and intro
+├── SeatPlanner.tsx       # Guest slider and 500-seat drawing
+├── PhotoViewer.tsx       # Gallery photo viewer
+├── EnquiryForm.tsx       # Pre-fills the form from the link
+└── ContactForm.tsx       # Enquiry form (opens WhatsApp)
+
+lib/
+└── site.ts               # Phone numbers, address and venue facts
 ```
 
 ## 🎨 Tech Stack
@@ -57,14 +62,17 @@ components/
 - **TypeScript** - Type safety
 - **Tailwind CSS** - Styling
 - **React Icons** - Icon library
-- **GitHub Pages** - Hosting
+- **Cloudflare Pages** - Hosting
 
-## 🌐 Deploy to GitHub Pages
+## 🌐 Deploy to Cloudflare Pages
 
-1. Push to GitHub with `main` branch
-2. Go to Settings → Pages → GitHub Actions
-3. GitHub Actions will auto-build & deploy
-4. Site live at: `https://yourusername.github.io/auditorium`
+Connect this repository in Cloudflare (Workers & Pages) with these settings:
+
+- Framework preset: Next.js (Static HTML Export)
+- Build command: `npx next build`
+- Build directory: `out`
+
+Cloudflare rebuilds the site each time the production branch is pushed.
 
 ## ✅ Phase 1 Status
 
@@ -75,7 +83,6 @@ All Phase 1 tasks completed:
 - ✅ All pages created & functional
 - ✅ Responsive design verified
 - ✅ Static export configured
-- ✅ GitHub Actions workflow ready
 - ✅ Build passes without errors
 
 ## 📋 Phase 2 (Coming Soon)
@@ -87,8 +94,7 @@ All Phase 1 tasks completed:
 
 ## 📞 Contact
 
-Email: info@auditorium.com  
-Phone: +91 94479 80123
+Phone: +91 95440 05916, +91 96054 01313
 
 ---
 

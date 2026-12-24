@@ -1,25 +1,40 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Anek_Latin } from 'next/font/google';
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import { site } from '@/lib/site';
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
+const anek = Anek_Latin({
+  variable: '--font-anek',
   subsets: ['latin'],
-});
-
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
+  axes: ['wdth'],
 });
 
 export const metadata: Metadata = {
-  title: 'Nova Auditorium - Event Venue Booking',
+  title: {
+    default: 'Nova Auditorium, Kozhikode | Wedding and event hall',
+    template: '%s | Nova Auditorium, Kozhikode',
+  },
   description:
-    'Nova Auditorium in Kozhikode offers premium event spaces for weddings, corporate events, conferences, and celebrations. Book your perfect venue today.',
-  keywords:
-    'event venue, auditorium, wedding halls, conference room, celebratory events, Kozhikode',
+    'Air-conditioned 500-seat hall with dining for 1,500 near Hilite Mall, Kozhikode. Book weddings, engagements, conferences and family functions.',
+};
+
+// Helps search engines show the address and phone number.
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'EventVenue',
+  name: site.name,
+  telephone: site.phones.map((phone) => phone.href.replace('tel:', '')),
+  maximumAttendeeCapacity: site.hallSeats,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Near Hilite Mall, Palazhi Road, Palazhi',
+    addressLocality: 'Kozhikode',
+    addressRegion: 'Kerala',
+    postalCode: '673014',
+    addressCountry: 'IN',
+  },
 };
 
 export default function RootLayout({
@@ -30,12 +45,27 @@ export default function RootLayout({
   return (
     <html
       lang='en'
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${anek.variable} h-full antialiased`}
     >
       <body className='min-h-full flex flex-col'>
+        <a
+          href='#main'
+          className='sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-4'
+        >
+          Skip to content
+        </a>
         <Header />
-        <main className='flex-grow'>{children}</main>
+        <main
+          id='main'
+          className='grow'
+        >
+          {children}
+        </main>
         <Footer />
+        <script
+          type='application/ld+json'
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
       </body>
     </html>
   );

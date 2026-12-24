@@ -1,47 +1,49 @@
+import type { Metadata } from 'next';
+import Image from 'next/image';
+import Link from 'next/link';
+import PageIntro from '@/components/PageIntro';
+import { facilities } from '@/lib/site';
+import venueEntrance from '@/public/images/events/business-meetings.jpeg';
+
+export const metadata: Metadata = {
+  title: 'About',
+  description:
+    'Nova Auditorium is an event hall on Palazhi Road, Kozhikode, for weddings, family functions, conferences and school days.',
+};
+
 export default function About() {
   return (
-    <div className='max-w-7xl mx-auto px-4 py-16 md:py-24'>
-      <h1 className='text-4xl md:text-5xl font-bold text-gray-900 mb-8'>
-        About Us
-      </h1>
-
-      <div className='prose prose-lg max-w-3xl'>
-        <p className='text-gray-600 mb-6'>
-          Nova Auditorium is a premier event venue in Kozhikode, Kerala,
-          offering world-class facilities for weddings, corporate events,
-          conferences, and celebrations. With spacious halls and modern
-          amenities, we create memorable experiences for every occasion.
-        </p>
-
-        <h2 className='text-3xl font-bold text-gray-900 mt-8 mb-4'>
-          Our Story
-        </h2>
-        <p className='text-gray-600 mb-6'>
-          Founded to serve as a premier venue for events of all scales, we have
-          been hosting successful events for businesses, organizations, and
-          individuals across the region.
-        </p>
-
-        <h2 className='text-3xl font-bold text-gray-900 mt-8 mb-4'>
-          Our Facilities
-        </h2>
-        <ul className='text-gray-600 space-y-3 mb-6'>
-          <li>✓ 70,000+ square feet of premium space</li>
-          <li>✓ Capacity for up to 8,000+ delegates</li>
-          <li>✓ State-of-the-art audio-visual equipment</li>
-          <li>✓ On-site catering facilities</li>
-          <li>✓ Ample parking</li>
-          <li>✓ Full accessibility features</li>
-        </ul>
-
-        <h2 className='text-3xl font-bold text-gray-900 mt-8 mb-4'>
-          Why Choose Us?
-        </h2>
-        <p className='text-gray-600 mb-6'>
-          We combine strategic location, modern amenities, and exceptional
-          customer service to ensure every event is a success.
-        </p>
+    <>
+      <PageIntro title='About Nova Auditorium'>
+        An event hall on Palazhi Road, Kozhikode, for weddings, family
+        functions, conferences and school days.
+      </PageIntro>
+      <div className='shell grid gap-10 pb-20 md:pb-28 lg:grid-cols-[3fr_2fr] lg:gap-16'>
+        <Image
+          src={venueEntrance}
+          alt='The entrance to Nova Auditorium, with cars parked in the paved forecourt'
+          className='w-full'
+        />
+        <div>
+          <h2>At the venue</h2>
+          <ul className='mt-6'>
+            {facilities.map((facility) => (
+              <li
+                key={facility}
+                className='border-b border-ink/20 py-2.5'
+              >
+                {facility}
+              </li>
+            ))}
+          </ul>
+          <Link
+            href='/contact'
+            className='btn mt-8'
+          >
+            Ask about a visit
+          </Link>
+        </div>
       </div>
-    </div>
+    </>
   );
 }

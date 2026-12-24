@@ -1,204 +1,75 @@
-'use client';
+import type { Metadata } from 'next';
+import { Suspense } from 'react';
+import ContactForm from '@/components/ContactForm';
+import EnquiryForm from '@/components/EnquiryForm';
+import PageIntro from '@/components/PageIntro';
+import { site } from '@/lib/site';
 
-import { useState } from 'react';
+export const metadata: Metadata = {
+  title: 'Check a date',
+  description:
+    'Send your event date and guest count to Nova Auditorium on WhatsApp, or call us.',
+};
 
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    message: '',
-  });
-
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-  ) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    console.log('Form submitted:', formData);
-    alert('Thank you for your message! We will get back to you soon.');
-    setFormData({ name: '', email: '', phone: '', message: '' });
-  };
-
   return (
-    <div className='max-w-7xl mx-auto px-4 py-16 md:py-24'>
-      <h1 className='text-4xl md:text-5xl font-bold text-gray-900 mb-4 text-center'>
-        Contact Us
-      </h1>
-      <p className='text-center text-gray-600 mb-12 max-w-2xl mx-auto'>
-        Get in touch with our team to discuss your event requirements
-      </p>
+    <>
+      <PageIntro title='Check a date'>
+        Send us your event details on WhatsApp, or call.
+      </PageIntro>
+      <div className='shell grid gap-14 pb-20 md:pb-28 lg:grid-cols-[3fr_2fr] lg:gap-20'>
+        {/* Shows the blank form until any choices in the link are read. */}
+        <Suspense fallback={<ContactForm />}>
+          <EnquiryForm />
+        </Suspense>
 
-      <div className='grid grid-cols-1 lg:grid-cols-2 gap-12'>
-        {/* Contact Form */}
-        <div>
-          <form
-            onSubmit={handleSubmit}
-            className='space-y-6'
-          >
-            <div>
-              <label className='block text-gray-700 font-semibold mb-2'>
-                Name
-              </label>
-              <input
-                type='text'
-                name='name'
-                value={formData.name}
-                onChange={handleChange}
-                className='w-full px-6 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600'
-                required
-              />
-            </div>
-            <div>
-              <label className='block text-gray-700 font-semibold mb-2'>
-                Email
-              </label>
-              <input
-                type='email'
-                name='email'
-                value={formData.email}
-                onChange={handleChange}
-                className='w-full px-6 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600'
-                required
-              />
-            </div>
-            <div>
-              <label className='block text-gray-700 font-semibold mb-2'>
-                Phone
-              </label>
-              <input
-                type='tel'
-                name='phone'
-                value={formData.phone}
-                onChange={handleChange}
-                className='w-full px-6 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600'
-              />
-            </div>
-            <div>
-              <label className='block text-gray-700 font-semibold mb-2'>
-                Message
-              </label>
-              <textarea
-                name='message'
-                value={formData.message}
-                onChange={handleChange}
-                rows={6}
-                className='w-full px-6 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600'
-                required
-              ></textarea>
-            </div>
-            <button
-              type='submit'
-              className='w-full bg-blue-600 text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-700 transition text-lg'
-            >
-              Send Message
-            </button>
-          </form>
-        </div>
-
-        {/* Contact Information */}
         <div className='space-y-8'>
           <div>
-            <h2 className='text-2xl font-bold text-gray-900 mb-4'>
-              Contact Information
-            </h2>
-            <div className='space-y-4'>
-              <div>
-                <h3 className='text-lg font-semibold text-gray-900 mb-1'>
-                  Address
-                </h3>
-                <p className='text-gray-600'>
-                  Palazhi Road
-                  <br />
-                  Kozhikode, Kerala - 673014
-                  <br />
-                  India
-                </p>
-              </div>
-              <div>
-                <h3 className='text-lg font-semibold text-gray-900 mb-1'>
-                  Phone
-                </h3>
-                <p className='text-gray-600'>
-                  <a
-                    href='tel:+919544005916'
-                    className='hover:text-blue-600'
-                  >
-                    +91 95440 05916
-                  </a>
-                  <br />
-                  <a
-                    href='tel:+919605401313'
-                    className='hover:text-blue-600'
-                  >
-                    +91 96054 01313
-                  </a>
-                </p>
-              </div>
-              <div>
-                <h3 className='text-lg font-semibold text-gray-900 mb-1'>
-                  Email
-                </h3>
-                <p className='text-gray-600'>
-                  <a
-                    href='mailto:info@novaauditorium.com'
-                    className='hover:text-blue-600'
-                  >
-                    info@novaauditorium.com
-                  </a>
-                </p>
-              </div>
-            </div>
+            <h2 className='text-2xl'>Call us</h2>
+            {site.phones.map((phone) => (
+              <a
+                key={phone.href}
+                href={phone.href}
+                className='text-link mt-2 block w-fit py-1 text-xl'
+              >
+                {phone.label}
+              </a>
+            ))}
           </div>
-
           <div>
-            <h2 className='text-2xl font-bold text-gray-900 mb-4'>
-              Business Hours
-            </h2>
-            <div className='space-y-2 text-gray-600'>
-              <p>Monday - Friday: 9:00 AM - 6:00 PM</p>
-              <p>Saturday: 10:00 AM - 4:00 PM</p>
-              <p>Sunday: Closed</p>
-            </div>
+            <h2 className='text-2xl'>Office hours</h2>
+            <dl className='mt-3 grid w-fit grid-cols-[auto_auto] gap-x-8'>
+              <dt>Monday to Friday</dt>
+              <dd>9 am to 6 pm</dd>
+              <dt>Saturday</dt>
+              <dd>10 am to 4 pm</dd>
+              <dt>Sunday</dt>
+              <dd>Closed</dd>
+            </dl>
           </div>
-
           <div>
-            <h2 className='text-2xl font-bold text-gray-900 mb-4'>
-              Connect With Us
-            </h2>
-            <div className='flex gap-4'>
-              <a
-                href='#'
-                className='text-blue-600 hover:text-blue-700 font-semibold'
-              >
-                Facebook
-              </a>
-              <a
-                href='#'
-                className='text-pink-600 hover:text-pink-700 font-semibold'
-              >
-                Instagram
-              </a>
-              <a
-                href='#'
-                className='text-red-600 hover:text-red-700 font-semibold'
-              >
-                YouTube
-              </a>
-              <a
-                href='#'
-                className='text-green-600 hover:text-green-700 font-semibold'
-              >
-                WhatsApp
-              </a>
-            </div>
+            <h2 className='text-2xl'>Find us</h2>
+            <address className='mt-3 not-italic'>
+              {site.address.map((line) => (
+                <span
+                  key={line}
+                  className='block'
+                >
+                  {line}
+                </span>
+              ))}
+            </address>
+            <a
+              href={site.mapUrl}
+              target='_blank'
+              rel='noopener noreferrer'
+              className='text-link mt-2 inline-block py-1'
+            >
+              Get directions
+            </a>
           </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }

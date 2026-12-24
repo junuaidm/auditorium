@@ -1,75 +1,76 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { FiMenu, FiX } from 'react-icons/fi';
 
+const navLinks = [
+  { href: '/floor-plan', label: 'Spaces' },
+  { href: '/gallery', label: 'Gallery' },
+  { href: '/services', label: 'Services' },
+  { href: '/about', label: 'About' },
+];
+
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
 
-  const toggleMenu = () => setIsOpen(!isOpen);
-
-  const navLinks = [
-    { href: '/', label: 'Home' },
-    { href: '/about', label: 'About' },
-    { href: '/services', label: 'Services' },
-    { href: '/gallery', label: 'Gallery' },
-    { href: '/events', label: 'Events' },
-    { href: '/floor-plan', label: 'Floor Plan' },
-    { href: '/contact', label: 'Contact' },
-  ];
+  const links = navLinks.map((link) => (
+    <Link
+      key={link.href}
+      href={link.href}
+      aria-current={pathname === link.href ? 'page' : undefined}
+      onClick={() => setIsOpen(false)}
+      className='py-3 font-medium decoration-crimson decoration-2 underline-offset-8 hover:underline aria-[current=page]:underline'
+    >
+      {link.label}
+    </Link>
+  ));
 
   return (
-    <header className='sticky top-0 z-50 bg-white shadow-md'>
-      <nav className='max-w-7xl mx-auto px-4 py-4 flex justify-between items-center'>
-        {/* Logo */}
+    <header className='sticky top-0 z-40 bg-white border-b border-ink/15'>
+      <nav
+        aria-label='Main'
+        className='shell flex items-center justify-between gap-4 py-2'
+      >
         <Link
           href='/'
-          className='text-2xl font-bold text-blue-700'
+          onClick={() => setIsOpen(false)}
+          className='py-2 text-xl sm:text-2xl font-bold font-stretch-expanded leading-none'
         >
-          🏛️ Nova Auditorium
+          Nova Auditorium
         </Link>
 
-        {/* Desktop Menu */}
-        <div className='hidden md:flex gap-8'>
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className='text-gray-700 hover:text-amber-700 transition duration-200 font-medium'
-            >
-              {link.label}
-            </Link>
-          ))}
+        <div className='flex items-center gap-2 md:gap-8'>
+          <div className='hidden md:flex gap-8'>{links}</div>
+          <Link
+            href='/contact'
+            onClick={() => setIsOpen(false)}
+            className='btn whitespace-nowrap max-sm:px-3 max-sm:text-base'
+          >
+            Check a date
+          </Link>
+          <button
+            type='button'
+            onClick={() => setIsOpen(!isOpen)}
+            className='md:hidden grid place-items-center size-12 text-2xl'
+            aria-label={isOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isOpen}
+            aria-controls='mobile-menu'
+          >
+            {isOpen ? <FiX aria-hidden /> : <FiMenu aria-hidden />}
+          </button>
         </div>
-
-        {/* Mobile Menu Button */}
-        <button
-          onClick={toggleMenu}
-          className='md:hidden text-2xl'
-          aria-label='Toggle menu'
-        >
-          {isOpen ? <FiX /> : <FiMenu />}
-        </button>
       </nav>
 
-      {/* Mobile Menu */}
-      {isOpen && (
-        <div className='md:hidden bg-white border-t border-gray-200'>
-          <div className='px-4 py-4 space-y-3'>
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className='block text-gray-700 hover:text-amber-700 transition font-medium py-2'
-                onClick={() => setIsOpen(false)}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
-        </div>
-      )}
+      <div
+        id='mobile-menu'
+        hidden={!isOpen}
+        className='md:hidden border-t border-ink/15'
+      >
+        <div className='shell flex flex-col py-3'>{links}</div>
+      </div>
     </header>
   );
 }
