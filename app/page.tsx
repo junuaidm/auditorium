@@ -1,8 +1,10 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import PhotoSlider from '@/components/PhotoSlider';
 import SeatPlanner from '@/components/SeatPlanner';
+import { insidePhotos, outsidePhotos } from '@/lib/photos';
 import { eventTypes, facilities, site } from '@/lib/site';
-import venueAtNight from '@/public/images/gallery/outdoor-venue.jpeg';
+import courtyard from '@/public/images/events/business-meetings.jpeg';
 import decoratedHall from '@/public/images/gallery/conference-hall.jpeg';
 import venueFront from '@/public/images/hero/hero-banner.jpeg';
 
@@ -34,11 +36,11 @@ export default function Home() {
           </div>
           <div className='relative min-h-[26rem] max-md:order-first max-md:min-h-[20rem]'>
             <Image
-              src={venueAtNight}
-              alt='Nova Auditorium at night, its brick front covered in strings of warm lights'
+              src={venueFront}
+              alt='The brick and glass front of Nova Auditorium on a sunny day, its entrance draped in gold'
               fill
               preload
-              className='object-cover object-[50%_40%]'
+              className='object-cover object-right'
             />
           </div>
         </div>
@@ -47,6 +49,36 @@ export default function Home() {
       <section className='py-16 md:py-28'>
         <div className='shell'>
           <SeatPlanner />
+        </div>
+      </section>
+
+      <section className='pb-16 md:pb-28'>
+        <div className='shell'>
+          <div className='flex flex-wrap items-end justify-between gap-x-8 gap-y-2'>
+            <h2>Look around the venue</h2>
+            <Link
+              href='/gallery'
+              className='text-link py-2'
+            >
+              See all photos
+            </Link>
+          </div>
+          <div className='mt-8 grid gap-10 md:grid-cols-2 md:gap-8'>
+            <div>
+              <h3 className='mb-3 text-xl font-bold'>Inside the hall</h3>
+              <PhotoSlider
+                label='Inside the hall'
+                photos={insidePhotos}
+              />
+            </div>
+            <div>
+              <h3 className='mb-3 text-xl font-bold'>Outside</h3>
+              <PhotoSlider
+                label='Outside'
+                photos={outsidePhotos}
+              />
+            </div>
+          </div>
         </div>
       </section>
 
@@ -82,8 +114,8 @@ export default function Home() {
       <section className='py-16 md:py-28'>
         <div className='shell grid items-center gap-10 lg:grid-cols-[3fr_2fr] lg:gap-16'>
           <Image
-            src={venueFront}
-            alt='The brick and glass front of Nova Auditorium in daylight, with parking outside'
+            src={courtyard}
+            alt='The paved courtyard outside Nova Auditorium, with parked cars and palm trees'
             className='w-full'
           />
           <div>

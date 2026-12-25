@@ -1,14 +1,9 @@
 'use client';
 
-import Image, { type StaticImageData } from 'next/image';
+import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { FiChevronLeft, FiChevronRight, FiX } from 'react-icons/fi';
-
-export interface Photo {
-  src: StaticImageData;
-  title: string;
-  alt: string;
-}
+import type { Photo } from '@/lib/photos';
 
 export default function PhotoViewer({ photos }: { photos: Photo[] }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
